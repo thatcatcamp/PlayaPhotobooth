@@ -32,7 +32,7 @@ This is an Android application built with:
 - Package: `com.capricallctx.playaphotobooth`
 - Main Activity: `MainActivity.kt` - Single activity hosting Compose UI
 - Theme: Custom `PlayaPhotoboothTheme` in `ui.theme` package
-- Target SDK: 35, Min SDK: 24
+- Target SDK: 37, Min SDK: 24
 
 ### Build Configuration
 - Uses Gradle Version Catalogs (`libs.versions.toml`) for dependency management
@@ -65,3 +65,19 @@ The following secrets must be configured in GitHub repository settings for autom
 - **Builds signed AAB** → Uploads to Google Play Store internal track as draft
 - **Creates GitHub release** → With comprehensive release notes and AAB download
 - **Manual promotion required** → Draft releases must be manually promoted in Play Console
+
+## CI / Release Notes
+
+- Play Store auto-upload (`auto-release.yml`, internal track) needs the Android
+  Publisher API enabled on the GCP project behind `PLAY_STORE_SERVICE_ACCOUNT_JSON`,
+  and the app's *first* release must be uploaded manually through the Play Console
+  web UI (as an AAB, not APK) before the API can push further releases - it can't
+  bootstrap an app's first release. See the same issue documented in the CampCrap
+  repo's CLAUDE.md (fixed there 2026-07-23) if this fails with "The caller does
+  not have permission" or "has not been used in project ... or it is disabled".
+- If that upload step fails, it won't fail the workflow (`continue-on-error:
+  true`) - check the job summary's "Play Store Status" section instead of
+  trusting the green checkmark.
+- `versionCode`/`versionName` are already correctly wired from `GITHUB_RUN_NUMBER`
+  via `getVersionCode()`/`getVersionName()` in `app/build.gradle.kts` - unlike
+  CampCrap, this repo never had the "every build ships as versionCode 1" bug.

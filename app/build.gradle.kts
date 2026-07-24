@@ -1,17 +1,16 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
 android {
     namespace = "com.capricallctx.playaphotobooth"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.capricallctx.playaphotobooth"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 37
         versionCode = getVersionCode()
         versionName = getVersionName()
 
@@ -41,9 +40,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
     buildFeatures {
         compose = true
     }
@@ -59,25 +55,25 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    
+    implementation("androidx.compose.material:material-icons-core")
+
     // Camera and ML Kit (revert to working version with better logic)
-    implementation("androidx.camera:camera-camera2:1.3.0")
-    implementation("androidx.camera:camera-lifecycle:1.3.0")
-    implementation("androidx.camera:camera-view:1.3.0")
-    implementation("com.google.mlkit:segmentation-selfie:16.0.0-beta4")
-    
+    implementation("androidx.camera:camera-camera2:1.6.1")
+    implementation("androidx.camera:camera-lifecycle:1.6.1")
+    implementation("androidx.camera:camera-view:1.6.1")
+    implementation("com.google.mlkit:segmentation-selfie:16.0.0-beta5")
+
     // Image processing
-    implementation("androidx.core:core-ktx:1.12.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
-    
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+
     // Permissions
-    implementation("com.google.accompanist:accompanist-permissions:0.32.0")
-    
+    implementation("com.google.accompanist:accompanist-permissions:0.37.3")
+
     // Navigation
-    implementation("androidx.navigation:navigation-compose:2.7.4")
-    
+    implementation("androidx.navigation:navigation-compose:2.9.8")
+
     // Image loading
-    implementation("io.coil-kt:coil-compose:2.5.0")
+    implementation("io.coil-kt:coil-compose:2.7.0")
     
     
     testImplementation(libs.junit)

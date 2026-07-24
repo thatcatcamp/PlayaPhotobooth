@@ -23,10 +23,10 @@ class BackgroundManager(val context: Context, private val configuration: Photobo
     var currentBackgroundIndex = 0
 
     private val defaultBackgroundTextOverlays = mapOf(
-        0 to BackgroundTextOverlay("BURNING MAN 2025", "Tomorrow, Today."),
-        1 to BackgroundTextOverlay("BURNING MAN 2025", "Tomorrow, Today."),
-        2 to BackgroundTextOverlay("BURNING MAN 2025", "Tomorrow, Today."),
-        3 to BackgroundTextOverlay("BURNING MAN 2025", "I pooped today!")
+        0 to BackgroundTextOverlay("BURNING MAN 2026", "Tomorrow, Today."),
+        1 to BackgroundTextOverlay("BURNING MAN 2026", "Tomorrow, Today."),
+        2 to BackgroundTextOverlay("BURNING MAN 2026", "Tomorrow, Today."),
+        3 to BackgroundTextOverlay("BURNING MAN 2026", "I pooped today!")
     )
 
     init {
@@ -175,7 +175,7 @@ class BackgroundManager(val context: Context, private val configuration: Photobo
         
         return if (index < stockBackgroundsCount) {
             // Use default overlays for stock backgrounds
-            defaultBackgroundTextOverlays[index] ?: BackgroundTextOverlay("BURNING MAN 2025", "Tomorrow, Today.")
+            defaultBackgroundTextOverlays[index] ?: BackgroundTextOverlay("BURNING MAN 2026", "Tomorrow, Today.")
         } else {
             // Use custom taglines for custom backgrounds
             val customIndex = index - stockBackgroundsCount

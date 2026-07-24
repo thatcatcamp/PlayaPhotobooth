@@ -1,6 +1,6 @@
 # Playa Photobooth
 
-A fun Android photo booth application designed for Burning Man 2025, featuring selfie segmentation and customizable backgrounds with event branding.
+A fun Android photo booth application designed for Burning Man 2026, featuring selfie segmentation and customizable backgrounds with event branding.
 
 ## Features
 
@@ -17,7 +17,7 @@ A fun Android photo booth application designed for Burning Man 2025, featuring s
 - Easy background selection via intuitive thumbnail gallery
 
 ### =Ý Text Overlays
-- **Event Branding**: "BURNING MAN 2025" header on all photos
+- **Event Branding**: "BURNING MAN 2026" header on all photos
 - **Custom Messages**: 
   - "Tomorrow, Today." (default backgrounds)
   - "I pooped today!" (special background)
@@ -148,7 +148,7 @@ Edit the `backgroundTextOverlays` map in `BackgroundManager.kt`:
 ```kotlin
 private val backgroundTextOverlays = mapOf(
     0 to BackgroundTextOverlay("EVENT TITLE", "Custom Message"),
-    1 to BackgroundTextOverlay("BURNING MAN 2025", "Tomorrow, Today."),
+    1 to BackgroundTextOverlay("BURNING MAN 2026", "Tomorrow, Today."),
     // Add more configurations...
 )
 ```
@@ -168,7 +168,7 @@ The app requires:
 
 ## License
 
-This project is designed for Burning Man 2025 event use.
+This project is designed for Burning Man 2026 event use.
 
 ## Contributing
 
