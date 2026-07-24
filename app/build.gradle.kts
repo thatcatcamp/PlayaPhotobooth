@@ -64,7 +64,7 @@ dependencies {
     implementation("com.google.mlkit:segmentation-selfie:16.0.0-beta5")
 
     // Image processing
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
 
     // Permissions
     implementation("com.google.accompanist:accompanist-permissions:0.37.3")
